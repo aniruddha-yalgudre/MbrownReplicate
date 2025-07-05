@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family:'primary';
+  src: url('./assets/SaansMedium.woff2') format('woff2');
+}
+@font-face {
+  font-family:'mono';
+  src: url('./assets/SaansMonoMedium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family:'condensed';
+    src:url('./assets/NeueCorp-TightUltrabold.woff2') format('woff2');
+  }
+
+  
+  
+
+
+  
