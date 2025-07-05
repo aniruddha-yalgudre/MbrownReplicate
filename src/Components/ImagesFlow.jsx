@@ -128,18 +128,27 @@ const ImagesFlow = () => {
     <section
       ref={containerRef}
       data-scroll-container
-      className="relative w-full min-h-screen bg-green-500 overflow-hidden border-zinc-400 border-b-[1px] "
+      className="relative w-full min-h-screen  overflow-hidden border-zinc-400 border-b-[1px] "
     >
       <div className="sticky top-0 h-screen w-full px-4 py-12 md:py-24">
+        <div className="textcontent z-10 w-full h-full flex flex-col justify-center items-start  md:flex-row md:items-center md:justify-start">
+          <h2 className="uppercase text-xl md:text-2xl leading-none tracking-wide font-['mono'] md:w-[55%] ">
+            past work,
+            <br />
+            lasting pride
+          </h2>
 
-          <div className="textcontent z-10 w-full h-full flex flex-col justify-center items-start  md:flex-row md:items-center md:justify-start">
-            <h2 className="uppercase text-xl md:text-2xl leading-none tracking-wide font-['mono'] md:w-[55%] text-white">
-              past work , <br />
-              lasting pride
-            </h2>
-            <p className="py-6 md:p-0 md:mb-6 text-base leading-snug w-[95%] md:w-3/12 ">
-            Thoughtful design stands the test of time, no matter when or why it was made.
-            </p>
+          <div className="flex-col w-fit">
+          <p className="py-6 md:p-0 md:mb-6 text-base leading-snug w-3/4 md:w-2/3 ">
+            Thoughtful design stands the test of time, no matter when or why it
+            was made.
+          </p>
+
+          <button className="uppercase flex gap-2 font-['mono']">
+            Explore the archeive
+            <i class="ri-arrow-right-box-line "></i>
+          </button>
+          </div>
         </div>
 
         {/* Images */}

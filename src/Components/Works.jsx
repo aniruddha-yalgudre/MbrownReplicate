@@ -21,7 +21,6 @@ const Works = () => {
 
   
 
-
   const elemRefs = useRef([]);
   const bgRefs = useRef([]);
   const viewProjRefs = useRef([]);
@@ -32,7 +31,7 @@ const Works = () => {
   viewProjRefs.current = [];
 
   // GSAP hover effect handlers
-  const handleMouseEnter = (index) => {
+   const handleMouseEnter = (index) => {
     gsap.to(bgRefs.current[index], {
       height: "100%",
       duration: 0.5,

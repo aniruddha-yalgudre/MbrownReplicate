@@ -1,6 +1,5 @@
 import React from 'react'
 import {motion} from 'framer-motion'
-
 const Card = ({data,containerRef}) => {
 
   return (

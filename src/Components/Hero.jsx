@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import ScrumbleText from './ScrumbleText';
 
 const Hero = () => {
   const [hoveredIndex, setHoveredIndex] = useState(0);
@@ -45,7 +46,7 @@ const Hero = () => {
   useEffect(() => {
     const intervalId = setInterval(() => {
       setHoveredIndex((prevIndex) => (prevIndex + 1) % hovertexts.length);
-    }, 1000);
+    }, 1500);
 
     return () => clearInterval(intervalId);
   }, [hovertexts.length]);
@@ -54,7 +55,7 @@ const Hero = () => {
   return (
     <section className="hero h-screen w-full relative">
       <div className="bigtexts h-full w-full font-['condensed']">
-        <h1 className="absolute -top-[55px] left-0 text-[30rem] leading-none tracking-tight pr-4">
+        <h1 className="absolute  md:-top-[55px] left-3 md:left-1.5 text-[20rem]  md:text-[30rem] leading-none tracking-tight pr-4">
           M
         </h1>
         <h1 className="absolute -bottom-14 right-0 text-[30rem] leading-none tracking-tight pr-4">
@@ -69,8 +70,8 @@ const Hero = () => {
       </div>
 
       <div className="heroHead">
-        <h1 className="absolute top-2/3 left-0 text-xl leading-none tracking-tight font-['mono'] pl-4 uppercase">
-          great work speaks <br /> with purpose
+        <h1 className="absolute top-2/3 left-0 bg-blue-400 w-2/5 md:w-2/12 text-xl  leading-none tracking-tight font-['mono'] pl-4 uppercase">
+          great work speaks with purpose
         </h1>
       </div>
     
@@ -89,8 +90,8 @@ const Hero = () => {
           }
         />
 
-        <h1 className="absolute  top-0 left-32 md:left-[35rem]  z-50  text-base w-full uppercase">
-          {hovertexts[hoveredIndex]?.text}
+        <h1 className="absolute  md:top-12 left-32 md:left-[35rem] leading-none  z-50  text-sm md:text-xl w-full uppercase">
+              <ScrumbleText text={ hovertexts[hoveredIndex]?.text}/>
         </h1>
       </div>
     </section>
