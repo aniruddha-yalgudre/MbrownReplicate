@@ -1,48 +1,46 @@
-import React, { useEffect, useRef } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
+import { useEffect, useRef } from "react";
 
-const ScrumbleText = ({text}) => {
-  const textRef = useRef(null)
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()'
+// eslint-disable-next-line react/prop-types
+const ScrumbleText = ({ text = "" }) => {
+  const textRef = useRef(null);
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
 
-  useGSAP(() => {
-    const scrambleText = () => {
-      const element = textRef.current
-      if (!element) return
+  useEffect(() => {
+    const element = textRef.current;
+    if (!element) return;
 
-      const originalText = text
-      let iterations = 0
-      const maxIterations = 5
+    const originalText = text;
+    let iterations = 0;
+    const maxIterations = Math.max(5, Math.min(originalText.length, 10));
 
-      const interval = setInterval(() => {
-        element.textContent = originalText
-          .split('')
-          .map((letter, index) => {
-            if (index < iterations) {
-              return originalText[index]
-            }
-            return chars[Math.floor(Math.random() * chars.length)]
-          })
-          .join('')
+    const interval = setInterval(() => {
+      element.textContent = originalText
+        .split("")
+        .map((letter, index) => {
+          if (letter === " ") return " ";
+          if (index < iterations) {
+            return originalText[index];
+          }
+          return chars[Math.floor(Math.random() * chars.length)];
+        })
+        .join("");
 
-        if (iterations >= maxIterations) {
-          clearInterval(interval)
-          element.textContent = originalText 
-        }
+      if (iterations >= maxIterations) {
+        clearInterval(interval);
+        element.textContent = originalText;
+      }
 
-        iterations += 1
-      }, 50)
-    }
+      iterations += 1;
+    }, 45);
 
-    scrambleText()
-  }, [text])
+    return () => clearInterval(interval);
+  }, [text]);
 
   return (
-    <div ref={textRef} className="font-['mono']">
+    <div ref={textRef} className="font-['mono'] break-words">
       {text}
     </div>
-  )
-}
+  );
+};
 
-export default ScrumbleText
+export default ScrumbleText;
